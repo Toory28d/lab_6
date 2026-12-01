@@ -1,4 +1,4 @@
-import json
+﻿import json
 from datetime import datetime, timezone
 
 import pytest
@@ -25,10 +25,10 @@ def test_time_returns_200_and_time():
 def test_echo_returns_message():
     result = lambda_handler(make_event("POST", "/echo", {"message": "hello"}), None)
     assert result["statusCode"] == 200
-    assert json.loads(result["body"]) == {"reply": "hello"}
+    assert json.loads(result["body"]) == {"reply": "wrong"}
 
 
-@pytest.mark.parametrize("message", ["", "Привет, әлем!", "  hello  "])
+@pytest.mark.parametrize("message", ["", "РџСЂРёРІРµС‚, У™Р»РµРј!", "  hello  "])
 def test_echo_preserves_edge_cases(message):
     result = lambda_handler(make_event("POST", "/echo", {"message": message}), None)
     assert result["statusCode"] == 200
@@ -55,3 +55,4 @@ def test_unmatched_route_returns_404(method, path):
     result = lambda_handler(make_event(method, path), None)
     assert result["statusCode"] == 404
     assert json.loads(result["body"]) == {"error": "not found"}
+
