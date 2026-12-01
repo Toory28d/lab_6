@@ -1,0 +1,39 @@
+.F............                                                           [100%]
+=================================== FAILURES ===================================
+__________________________ test_echo_returns_message ___________________________
+
+    def test_echo_returns_message():
+        result = lambda_handler(make_event("POST", "/echo", {"message": "hello"}), None)
+        assert result["statusCode"] == 200
+>       assert json.loads(result["body"]) == {"reply": "wrong"}
+E       AssertionError: assert {'reply': 'hello'} == {'reply': 'wrong'}
+E         
+E         Differing items:
+E         {'reply': 'hello'} != {'reply': 'wrong'}
+E         
+E         Full diff:
+E           {
+E         -     'reply': 'wrong',
+E         ?               ^^ --
+E         +     'reply': 'hello',
+E         ?               ^^^^
+E           }
+
+tests/test_handler.py:28: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_handler.py::test_echo_returns_message - AssertionError: assert {'reply': 'hello'} == {'reply': 'wrong'}
+  
+  Differing items:
+  {'reply': 'hello'} != {'reply': 'wrong'}
+  
+  Full diff:
+    {
+  -     'reply': 'wrong',
+  ?               ^^ --
+  +     'reply': 'hello',
+  ?               ^^^^
+    }
+1 failed, 13 passed in 0.07s
+
+Exit code: 1
+Packaging skipped: test stage failed.

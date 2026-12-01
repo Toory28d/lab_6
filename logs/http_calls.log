@@ -1,0 +1,16 @@
+GET http://127.0.0.1:8000/time
+HTTP 200
+{"time": "2026-12-01 10:53:37"}
+
+POST http://127.0.0.1:8000/echo  body={"message":"hello"}
+HTTP 200
+{"reply": "hello"}
+
+POST http://127.0.0.1:8000/echo  body={}
+HTTP 400
+{"error": "message must be a string"}
+
+GET http://127.0.0.1:8000/unknown
+HTTP 404
+{"error": "not found"}
+
